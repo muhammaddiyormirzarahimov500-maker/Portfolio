@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-us">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>EXO - Personal Portfolio Template</title>
+	<!-- Include the site stylesheet -->
+	<link href="https://fonts.googleapis.com/css?family=Dosis:800" rel="stylesheet">
+	<!-- Include the site stylesheet -->
+	<link rel="stylesheet" type="text/css" href="{% static 'css/fontawesome.css' %}">
+	<!-- Include the site stylesheet -->
+	<link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.css' %}">
+	<!-- Include the site stylesheet -->
+	<link rel="stylesheet" type="text/css" href="{% static 'css/plugins.css' %}">
+	<!-- Include the site stylesheet -->
+	<link rel="stylesheet" type="text/css" href="{% static 'css/icofont.css' %}">
+	<!-- Include the site stylesheet -->
+	<link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+	<!-- include the site stylesheet -->
+	<link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+	<!-- Include the site stylesheet -->
+	<link rel="stylesheet" type="text/css" href="{% static 'css/color.css' %}">
+	<!-- Include the site stylesheet -->
+	<style class="color_css"></style>
+</head>
+<body>
+	
+	<!-- Main container of the page -->
+	<div id="wrapper">
+		<!-- Header of the page -->
+		<header id="header">
+			<div class="container">
+				<div class="row">
+					<div class="col-xs-12">
+						<!-- logo of the page -->
+						<div class="logo text-uppercase"><a href="#">exo</a></div>
+					</div>	
+				</div>
+			</div>
+			<!-- Nav of the page -->
+			<nav id="nav" class="hidden-xs">
+				<ul class="list-unstyled text-uppercase">
+					<li><a href="#Welcome">Welcome</a></li>
+					<li><a href="#works">works</a></li>
+					<li><a href="#about">about</a></li>
+					<li><a href="#services">services</a></li>
+					<li><a href="#skills">skills</a></li>
+					<li><a href="#contact">contact</a></li>
+				</ul>
+			</nav>
+		</header>
+		<!-- Main of the page -->
+		<main id="main">
+			<!-- Banner sec of the page -->
+			<section id="Welcome" class="banner-sec">
+				<div class="container">
+					<div class="row">
+						<!-- content of the banner -->
+						<div class="col-xs-12 col-sm-5 caption">
+							<h1 class="text-uppercase" data-heading="MARTIN JONES">{{ banner.title }}</h1>
+							<p>{{ banner.description}}</p>
+						</div>
+						<div class="col-xs-12 col-sm-7">
+							<div class="banner-img">
+								<img src="{{banner.image.url}}" alt="banner image" class="img-responsive">
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- Work sec of the page -->
+			<section id="works" class="work-sec">
+				<div class="container">
+					<div class="row">
+						<div class="col-xs-12">
+							<h2 class="heading text-uppercase" data-heading="works">awesome works done by me</h2>
+						</div>
+						{% for i in works %}
+						<div class="col-xs-12 col-sm-4">
+							<!-- Product of the page -->
+							<figure class="product-img overlay">
+								<img src="{{i.image.url}}" class="img-responsive" alt="bottle image">
+								<figcaption class="txt-holder text-capitalize">
+									<h3><a href="{{i.link}}">{{i.title}}</a></h3>
+									<p>{{i.subtitle}}</p>
+									<a href="{{i.link}}" class="icon fas fa-plus"></a>
+								</figcaption>
+							</figure>
+						</div>
+						{% endfor %}
+					</div>
+				</div>
+			</section>
+			<!-- About sec of the page -->
+			<section id="about" class="about-sec">
+				<div class="container">
+					<div class="row">
+						<!-- Personal information of the author -->
+						<div class="col-xs-12 col-sm-7 info-detail">
+							<h2 class="heading text-uppercase" data-heading="about me">{{about.title}}</h2>
+							<p>{{about.description}}</p>
+							<ul class="list-unstyled info-list text-capitalize">
+								<li>Name:  {{about.name}}</li>
+								<li>Birthday:  {{about.birthday}}</li>
+								<li>Country:  {{about.country}}</li>
+								<li>Language:  {{about.language}}</li>
+							</ul>
+						</div>
+						<!-- Author of the page -->
+						<div class="col-xs-12 col-sm-4 col-md-offset-1">
+							<div class="author-img">
+								<img src="{{about.image.url}}" class="img-responsive" alt="author image">
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- Services sec of the page -->
+			<section id="services" class="service-sec bg-full overlay" style="background-image: url(https://via.placeholder.com/1920x340)">
+				<div class="container">
+					<div class="row">
+						{% for i in service %}
+						<!-- Services detail of the page -->
+						
+						<div class="col-xs-12 col-sm-4 service-col">
+							<h2 class="heading3 text-uppercase" data-heading="P">{{i.title}}</h2>
+							<span class="text">{{i.description}}<br class="hidden-xs hidden-sm">in vulputate velit esse molestie consequat<br class="hidden-xs hidden-sm"> vel illum dolore eu feugiat nulla facilisis.</span>
+						</div>
+						{% endfor %}
+						
+					</div>
+				</div>
+			</section>
+			<!-- Skills sec of the page -->
+			<section id="skills" class="skill-sec">
+				<div class="container">
+					<div class="row">
+						<div class="col-xs-12">
+							<h2 class="heading text-uppercase" data-heading="skills">skill that makes me strong</h2>
+						</div>
+						{%for a in skills %}
+						<!-- Progress of the adobe photoshop -->
+						<div class="col-xs-6 col-sm-4 col-md-2 text-center">
+				            <div class="box">
+				              	<div class="chart" data-percent="{{a.persentage}}">{{a.persentage}}</div>
+					            <strong class="skill text-capitalize">{{a.name}}</strong>
+				            </div>
+						</div>
+						{% endfor %}
+						
+						
+						
+						
+					</div>
+				</div>
+			
+			
+			<!-- Contact-sec of the page -->
+			<section class="contact-sec" id="contact">
+				<div class="img-holder hidden-xs hidden-sm">
+					<img src="images/img12.png" alt="img description" class="img-responsive">
+				</div>
+				<div class="container">
+					<div class="row">
+						<div class="col-xs-12 col-md-8 col-md-offset-3">
+							<div class="contact-holder">
+								<h3 data-heading="Bog'lanish" class="heading text-uppercase">Get in touch with me now!</h3>
+								<!-- Contact list of the page -->
+								<ul class="list-unstyled contact-list">
+									{% for s in social %}
+									<li>
+										<span class="icon-holder pull-left"><img  style="width: 50px ;"{{s.image.url}} alt="">></span>
+										<div class="wrap">
+											<strong class="title text-uppercase">{{ s.name}}</strong>
+											<a href="{{s.value}}">{{s.name}}</a>
+										</div>
+									</li>
+									{% endfor %}
+								</ul>
+							</div>
+						</div>
+						<div class="col-xs-12 col-md-5 col-md-offset-6">
+							<!-- contact form of the page -->
+							<div class="contact-form">
+								<form id="contactForm" data-toggle="validator">
+									<fieldset>
+										<div class="form-group">
+											<label for="text">Your name:</label>
+											<input class="form-control" id="txtname" name="name" type="text" placeholder="Enter your name here" required data-error="NEW ERROR MESSAGE">
+										</div>
+										<div class="form-group">
+											<label for="email">Email address:</label>
+											<input class="form-control" id="txtemail" name="email" type="email" placeholder="Enter your email address" required data-error="NEW ERROR MESSAGE">
+										</div>
+										<div class="form-group">
+											<label for="message">Message:</label>
+											<textarea class="form-control" id="txtmessage" name="message" placeholder="Write your message here" required data-error="NEW ERROR MESSAGE"></textarea>
+										</div>
+										<div id="msgSubmit" class="form-message hidden"></div>
+										<button type="submit" class="btn-primary text-capitalize" id="form-submit">send message</button>
+									</fieldset>
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>			
+			</section>
+		</main>
+		<!-- Footer of the page -->
+		<footer id="footer">
+			<div class="container">
+				<div class="row">
+					<div class="col-xs-12 col-sm-6">
+						<span class="text">© 2019 Copyright 2019, Exo. All Rights Reserved</span>
+					</div>
+					<div class="col-xs-12 col-sm-6">
+						<!-- social icons of the page -->
+						<ul class="list-unstyled social-icons">
+							<li><a href="#" class="fab fa-facebook-f"></a></li>
+							<li><a href="#" class="fab fa-twitter"></a></li>
+							<li><a href="#" class="fab fa-google-plus-g"></a></li>
+							<li><a href="#" class="fab fa-linkedin-in"></a></li>
+							<li><a href="#" class="fab fa-pinterest-p"></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</footer>
+	</div>
+	<!-- Include jQuery -->
+	<script src="{% static 'js/jquery.js' %}"></script>
+	<!-- Include jQuery -->
+	<script src="{% static 'js/plugins.js' %}"></script>
+	<!-- Include jQuery -->
+	<script src="{% static 'js/jquery.main.js' %}"></script>
+	<div id="style-changer" data-src="inc/style-changer.html"></div>
+</body>
+</html>
